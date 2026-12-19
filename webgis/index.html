@@ -1,7 +1,20 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JGCN Territórios · Atlas do Brasil</title>
 <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="ficha.css">
-<header><div class="brand"><svg viewBox="0 0 50 44" width="43" fill="none" stroke="#f7b376" stroke-width="2.5"><path d="M2 20 25 5 48 20 25 35Z M2 27 25 42 48 27 M12 20 25 12 38 20 25 28Z"/></svg> JGCN <i>Territórios</i></div><a href="#fontes">Fontes e método ↓</a></header>
+<style>
+header,header nav{flex-wrap:wrap}
+.jg-langs{display:inline-flex;flex:none;gap:2px;padding:3px;background:#fffaf1;border:1px solid #ab9982;border-radius:25px;align-self:center}
+.jg-langs button{font:700 12px/1 sans-serif;letter-spacing:.04em;cursor:pointer;border:none;padding:10px 9px;background:transparent;color:#293f40;border-radius:20px;width:auto;margin:0}
+.jg-langs button:hover{background:#efdfca}
+.jg-langs button[aria-pressed=true]{background:#283f40;color:white}
+.jg-langs button:focus-visible{outline:3px solid #dc792c}
+.destaque figure{background:transparent;border-radius:0;width:100%}
+@media print{.jg-langs{display:none}}
+</style>
+<script defer src="traducoes.js"></script>
+<script defer src="idiomas.js"></script>
+</head>
+<header><div class="brand"><svg viewBox="0 0 50 44" width="43" fill="none" stroke="#f7b376" stroke-width="2.5"><path d="M2 20 25 5 48 20 25 35Z M2 27 25 42 48 27 M12 20 25 12 38 20 25 28Z"/></svg> JGCN <i>Territórios</i></div><a href="#fontes">Fontes e método ↓</a><div class="jg-langs" role="group" aria-label="Idioma"><button type="button" lang="pt" data-lang="pt" aria-label="Português">PT</button><button type="button" lang="en" data-lang="en" aria-label="English">EN</button><button type="button" lang="es" data-lang="es" aria-label="Español">ES</button></div></header>
 <main><div class="intro"><div><small>ATLAS DO BRASIL &nbsp; / &nbsp; CARTOGRAFIA SOCIAL</small><h1>Povos e territórios</h1></div><button id="reset">↺ Visão inicial</button></div>
 <nav aria-label="Tema"><button data-t="i">Povos indígenas</button><button data-t="q">Comunidades quilombolas</button><button data-t="t">Terras indígenas</button><button data-t="b">Buscar etnia ou língua</button><button data-t="f">Ficha territorial</button></nav>
 <section id="ficha" hidden>
