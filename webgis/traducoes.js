@@ -759,6 +759,58 @@ window.jgcnTextos = {
     "← Voltar à lista": [
       "← Back to list",
       "← Volver a la lista"
+    ],
+    "TIs com focos de calor no interior em 2025": [
+      "Lands with fire detections inside in 2025",
+      "Tierras con focos de calor en su interior en 2025"
+    ],
+    "Percentual de TIs com ocorrência de focos de calor": [
+      "Share of lands with fire detections",
+      "Porcentaje de tierras con focos de calor"
+    ],
+    "Densidade de focos de calor / 1.000 km²": [
+      "Fire detections per 1,000 km²",
+      "Densidad de focos de calor / 1.000 km²"
+    ],
+    "Mais focos de calor": [
+      "Most fire detections",
+      "Más focos de calor"
+    ],
+    "INPE · Programa Queimadas · Satélite de referência": [
+      "INPE · Queimadas Program · Reference satellite",
+      "INPE · Programa Queimadas · Satélite de referencia"
+    ],
+    "1º de janeiro a 31 de dezembro de 2025": [
+      "January 1 to December 31, 2025",
+      "1 de enero a 31 de diciembre de 2025"
+    ],
+    "Como calculamos os indicadores": [
+      "How we calculate the indicators",
+      "Cómo calculamos los indicadores"
+    ],
+    "Contamos os pontos de calor detectados por satélite dentro de cada TI ou sobre seu limite. Excluímos o entorno. Usamos os limites da Funai de 16/12/2026 para analisar as detecções de 2025.": [
+      "We count satellite fire detections inside each land or on its boundary. We exclude the surrounding buffer. We use Funai boundaries from December 16, 2026 to analyze 2025 detections.",
+      "Contamos los focos detectados por satélite dentro de cada tierra o sobre su límite. Excluimos el entorno. Usamos los límites de la Funai del 16/12/2026 para analizar las detecciones de 2025."
+    ],
+    "Dividimos o número de TIs com pelo menos um foco pelo total de TIs da seleção e multiplicamos por 100. Cada TI conta uma vez, independentemente do número de focos.": [
+      "We divide the number of lands with at least one detection by all lands in the selection and multiply by 100. Each land counts once regardless of the number of detections.",
+      "Dividimos el número de tierras con al menos un foco entre el total seleccionado y multiplicamos por 100. Cada tierra cuenta una vez, sin importar cuántos focos tenga."
+    ],
+    "A densidade é o número de focos dividido pela área da TI em km² e multiplicado por 1.000. Em TIs pequenas, poucos focos podem gerar densidades altas.": [
+      "Density is the number of detections divided by the land area in km² and multiplied by 1,000. A few detections can give small lands high densities.",
+      "La densidad es el número de focos dividido por el área de la tierra en km² y multiplicado por 1.000. En tierras pequeñas, pocos focos pueden generar densidades altas."
+    ],
+    "Um incêndio pode gerar vários focos. As detecções não medem a área queimada.": [
+      "One fire can produce multiple detections. Detections do not measure burned area.",
+      "Un incendio puede generar varios focos. Las detecciones no miden la superficie quemada."
+    ],
+    "Dados do INPE (ZIP)": [
+      "INPE data (ZIP)",
+      "Datos del INPE (ZIP)"
+    ],
+    "A busca filtra apenas a lista.": [
+      "Search filters only the list.",
+      "La búsqueda solo filtra la lista."
     ]
   },
   "fragments": [

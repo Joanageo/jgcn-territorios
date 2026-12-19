@@ -19,3 +19,10 @@
 #porUF button{background:none;color:#146064;font-weight:600;text-decoration:underline;border:0;padding:4px 0}
 #porUF tr:hover{background:#f5eee1}
 #voltarUF{margin-bottom:12px}
+
+.origemUF{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font-size:14px}
+#porUF #metodoFogo{margin:6px 0;padding:0 12px;background:#eff5f4;border-left:3px solid #257576}
+#porUF #metodoFogo summary{padding:9px 0;color:#145959}
+#metodoFogo[open]{padding-bottom:12px}
+#porUF #metodoFogo p{font-size:14px;max-width:90ch;margin:0 0 10px}
+#porUF th:last-child{white-space:normal;min-width:145px;max-width:200px}

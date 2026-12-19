@@ -50,17 +50,25 @@ header,header nav{flex-wrap:wrap}
 <div id="compararUF">
 <div class="balanco">
 <div><span>TIs regularizadas</span><strong id="regularUF"></strong></div>
-<div><span>TIs com focos internos em 2025</span><strong id="fogoUF"></strong></div>
-<div><span>Percentual de TIs com focos internos</span>
+<div><span>TIs com focos de calor no interior em 2025</span><strong id="fogoUF"></strong></div>
+<div><span>Percentual de TIs com ocorrência de focos de calor</span>
 <div class="taxa"><span>Seleção</span><b id="localUF"></b></div>
 <div class="taxa" id="linhaBR"><span>Brasil</span><b id="brUF"></b></div></div>
 </div>
+<div class="origemUF"><strong>INPE · Programa Queimadas · Satélite de referência</strong><span>1º de janeiro a 31 de dezembro de 2025</span></div>
+<details id="metodoFogo"><summary><i aria-hidden="true">ⓘ</i> Como calculamos os indicadores</summary>
+<p>Contamos os pontos de calor detectados por satélite dentro de cada TI ou sobre seu limite. Excluímos o entorno. Usamos os limites da Funai de 16/12/2026 para analisar as detecções de 2025.</p>
+<p>Dividimos o número de TIs com pelo menos um foco pelo total de TIs da seleção e multiplicamos por 100. Cada TI conta uma vez, independentemente do número de focos.</p>
+<p>A densidade é o número de focos dividido pela área da TI em km² e multiplicado por 1.000. Em TIs pequenas, poucos focos podem gerar densidades altas.</p>
+<p>Um incêndio pode gerar vários focos. As detecções não medem a área queimada.</p>
+<a href="https://dataserver-coids.inpe.br/queimadas/queimadas/focos/csv/anual/Brasil_sat_ref/focos_br_ref_2025.zip">Dados do INPE (ZIP)</a> · <a href="https://github.com/Joanageo/jgcn-territorios/blob/main/FICHA.md">Método e limites</a>
+</details>
 <p>Funai · INPE 2025. Uma TI pode constar em várias UFs e conta uma vez no Brasil. Os indicadores usam a TI inteira, mesmo na escala municipal. A comparação nacional mantém os filtros de fase e modalidade.</p>
 <div class="comandos"><label>Buscar na lista<input type="search" id="buscarUF"></label>
-<label>Ordenar por<select id="ordemUF"><option value="nome">Nome</option><option value="n">Mais focos</option><option value="densidade">Maior densidade</option><option value="ha">Maior área</option></select></label></div>
-<div id="rolagemUF" tabindex="0"><table><thead><tr><th>TI · abrir ficha</th><th>UF</th><th>Fase</th><th>Área (ha)</th><th>Focos</th><th>Focos / 1.000 km²</th></tr></thead><tbody id="linhasUF"></tbody></table></div>
+<label>Ordenar por<select id="ordemUF"><option value="nome">Nome</option><option value="n">Mais focos de calor</option><option value="densidade">Maior densidade</option><option value="ha">Maior área</option></select></label></div>
+<div id="rolagemUF" tabindex="0"><table><thead><tr><th>TI · abrir ficha</th><th>UF</th><th>Fase</th><th>Área (ha)</th><th>Focos de calor</th><th>Densidade de focos de calor / 1.000 km²</th></tr></thead><tbody id="linhasUF"></tbody></table></div>
 <p id="semUF">Nenhuma correspondência.</p>
-<p>A busca filtra apenas a lista. Densidade = focos internos × 100.000 ÷ área em hectares. Poucos focos podem gerar taxas altas em TIs pequenas. Focos não medem área queimada.</p>
+<p>A busca filtra apenas a lista.</p>
 </div></details>
 <div class="grid"><section class="carto">
 <section id="sobrepor" aria-label="Camadas de referência"><div class="linha"><strong>Camadas de referência</strong><button id="limpar">Ocultar todas</button></div>
