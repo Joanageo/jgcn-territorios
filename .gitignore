@@ -1,0 +1,6 @@
+originais/
+derivados/
+*.qgz*
+*.gpkg*
+__pycache__/
+Previa-indigena.html

@@ -1,0 +1,9 @@
+{
+  "IBGE/LI.zip": "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/localidades_indigenas_2022/Arquivos_vetoriais/LI/shp/BR/BR_LIs_CD2022_20250919.zip",
+  "IBGE/LQ.zip": "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/localidades_quilombolas_2022/Arquivos_vetoriais/shp/BR/BR_LQs_CD2022.zip",
+  "Funai/TI.zip": "https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais&maxFeatures=10000&outputFormat=SHAPE-ZIP",
+  "Palmares/Certificadas.xlsx": "https://www.gov.br/palmares/pt-br/acesso-a-informacao/copy_of___Download_do_XLS_das_Comunidades_certificadas__Certidoes_expedidas_____Posicao_14.04.2025.xlsx/@@download/file",
+  "Incra/Titulos.pdf": "https://www.gov.br/incra/pt-br/assuntos/governanca-fundiaria/titulos_expedidos_quilombolas.pdf/@@download/file",
+  "IBGE/LI.xlsx": "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/localidades_indigenas_2022/Arquivos_vetoriais/Dicionario_de_dados_Localidades_Indigenas.xlsx",
+  "IBGE/LQ.xlsx": "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/localidades_quilombolas_2022/Arquivos_vetoriais/Dicionario_LQs.xlsx"
+}

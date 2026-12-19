@@ -1,0 +1,47 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JGCN Territórios · Atlas do Brasil</title>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="ficha.css">
+<header><div class="brand"><svg viewBox="0 0 50 44" width="43" fill="none" stroke="#f7b376" stroke-width="2.5"><path d="M2 20 25 5 48 20 25 35Z M2 27 25 42 48 27 M12 20 25 12 38 20 25 28Z"/></svg> JGCN <i>Territórios</i></div><a href="#fontes">Fontes e método ↓</a></header>
+<main><div class="intro"><div><small>ATLAS DO BRASIL &nbsp; / &nbsp; CARTOGRAFIA SOCIAL</small><h1>Povos e territórios</h1></div><button id="reset">↺ Visão inicial</button></div>
+<nav aria-label="Tema"><button data-t="i">Povos indígenas</button><button data-t="q">Comunidades quilombolas</button><button data-t="t">Terras indígenas</button><button data-t="b">Buscar etnia ou língua</button><button data-t="f">Ficha territorial</button></nav>
+<section id="ficha" hidden>
+<div class="buscaTI"><label>Nome da terra indígena<input id="nomeTI" type="search" placeholder="Ex.: Manoki ou Xukuru" autocomplete="off"></label>
+<label ><span id="totalTI">Resultados</span><select id="listaTI"></select></label>
+<label>Entorno externo<select id="km"><option>5 km</option><option selected>10 km</option><option>20 km</option></select></label><button id="imprimir">Imprimir / PDF</button></div>
+<p id="semTI" role="status" hidden>Nenhum nome encontrado. Confira a grafia ou limpe o campo.</p>
+<div id="corpoTI"><div class="grid">
+<section class="carto"><div id="mapaTI" aria-label="Limite da terra selecionada e entorno"></div>
+<div class="chaveTI"><b>━ Terra indígena</b> <span id="anel"></span> <label><input type="checkbox" id="ucTI"> Unidades de conservação</label></div></section>
+<aside><small id="codigoTI"></small><h2 id="tituloTI" aria-live="polite"></h2><div id="dadosTI"></div><p id="faseTI"></p>
+<a href="https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/demarcacao-de-terras-indigenas/fases-do-processo-administrativo">Entenda as fases na Funai ↗</a></aside></div>
+<h2 class="ambiental">Indicadores ambientais</h2>
+<div class="quadros"><article><small>INPE · SATÉLITE DE REFERÊNCIA · 2025</small><h2>Focos de calor</h2><div id="totaisTI"></div><div id="meses"></div>
+<p>Um incêndio pode gerar várias detecções. O entorno exclui o interior da terra. As faixas são cumulativas e não devem ser somadas.</p></article>
+<article><small>INPE · PRODES AMAZÔNIA LEGAL</small><h2>Desmatamento no interior</h2><div id="serieTI"></div>
+<p>Incrementos anuais em hectares no limite usado na ficha. A série cobre 29 terras inteiramente contidas na janela de dados do piloto do Juruena.</p></article></div>
+<details id="proximas"><summary id="resumoUC"></summary><div id="listaUC"></div></details>
+<p>Os indicadores usam limites de 2026 para analisar anos anteriores. A área calculada pode diferir da oficial. Distâncias aproximadas em UTM local. A sobreposição não indica autoria ou causa.</p></div></section>
+<div id="atlasPrincipal">
+<section id="filtros">
+<label id="campoGrupo" hidden>Pesquisar por<select id="grupo"><option value="etnia">Etnia</option><option value="lingua">Língua · 2 anos ou mais</option></select></label>
+<label id="campoTermo" hidden>Filtrar nomes<input id="termo" type="search" autocomplete="off" aria-controls="categoria"></label>
+<label id="campoCategoria" hidden><span id="quantidade">Resultados</span><select id="categoria"></select></label><label id="campoMetrica">Indicador<select id="metrica"></select></label>
+<label>Recorte estadual<select id="uf"><option value="">Brasil · todas as UFs</option></select></label>
+<label id="esc">Escala<select id="nivel"><option value="br">Unidades da Federação</option><option value="mun">Municípios da UF</option></select></label>
+<label id="mod">Modalidade<select id="modalidade"></select></label><label id="fas">Fase registrada<select id="fase"></select></label><label id="loc">Município<select id="municipio"></select></label>
+</section><div id="avisoBusca" hidden role="status"></div>
+<div class="grid"><section class="carto">
+<section id="sobrepor" aria-label="Camadas de referência"><div class="linha"><strong>Camadas de referência</strong><button id="limpar">Ocultar todas</button></div>
+<div id="opcoes"><label><input type="checkbox" id="ti"><i></i>Terras indígenas</label><label><input type="checkbox" id="uc"><i></i>Unidades de conservação</label><label><input type="checkbox" id="tq"><i></i>Territórios quilombolas</label></div>
+<div class="linha"><span id="resumo" aria-live="polite"></span><label id="opacidade">Opacidade <input id="alpha" type="range" min="20" max="100" step="5" value="85"><output id="percent">85%</output></label></div></section>
+<div id="mapa" aria-label="Mapa interativo do Brasil"></div><div id="consulta" hidden></div><div id="legenda"></div></section>
+<aside><small id="ano"></small><div id="entidade" hidden></div><h2 id="nome"></h2><div id="valor" aria-live="polite"></div><div id="unidade"></div>
+<p id="nota"></p><button id="detalhe">Explorar municípios →</button><h3 id="titulo"></h3><div id="barras"></div><p id="rodapeBusca" hidden></p></aside></div><p id="dica"></p></div>
+<details id="fontes"><summary>Como ler os mapas · Fontes e critérios</summary>
+<p><a href="https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/">IBGE · Censo 2022</a> — S3, S7, C12, C13, C25 e C26. Declarações por residência, até duas etnias e três línguas por pessoa. Na busca, ocultamos contagens abaixo de 20 por recorte. A participação estadual considera o total nacional da categoria, incluindo valores estaduais ocultos.</p>
+<p>Cinco faixas fixas por indicador e escala, com limite superior inclusivo. Cinza indica ausência de registro, valor oculto ou filtro sem correspondência. O uso de língua no domicílio considera a faixa etária indicada. Contagens não medem densidade.</p>
+<p><a href="https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/">IBGE · Localidades 2022</a> — códigos CD_LI, CD_LQ e IDCQ0001. Comunidade declarada não implica certificação. Malhas IBGE 2022 e nomes municipais de 2025. Os pontos individuais não são publicados.</p>
+<p><a href="https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/geoprocessamento-e-mapas">Funai</a> (16/12/2026), MMA/CNUC (31/07/2026, polígonos ativos) e IBGE, Quadro Geográfico 620 (2022, versão 02). Cada terra conta uma vez no Brasil e uma vez em cada UF vinculada. Os filtros de fase e modalidade atuam na aba Terras indígenas. Contornos generalizados sem valor cadastral.</p>
+<p><a href="https://terrabrasilis.dpi.inpe.br/">INPE · TerraBrasilis</a> e <a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/">Programa Queimadas</a>. A ficha compara o interior e o entorno externo em 2025. A série PRODES usa apenas o interior. <a href="https://github.com/Joanageo/jgcn-territorios/blob/main/FICHA.md">Método e limites</a>.</p></details>
+<footer>Joana Nascimento · JGCN Territórios · Atlas do Brasil</footer></main>
+<script src="vendor/leaflet.js"></script><script src="dados.js"></script><script src="catalogo.js"></script><script src="busca.js"></script><script src="mapa.js"></script><script src="limites.js"></script><script src="camadas.js"></script><script src="territorios.js"></script><script src="entornos.js"></script><script src="ficha.js"></script></html>
