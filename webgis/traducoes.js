@@ -667,6 +667,98 @@ window.jgcnTextos = {
     "Idioma": [
       "Language",
       "Idioma"
+    ],
+    "Terras indígenas por estado": [
+      "Indigenous Lands by state",
+      "Tierras indígenas por estado"
+    ],
+    "Lista e indicadores": [
+      "List and indicators",
+      "Lista e indicadores"
+    ],
+    "Nenhuma TI na camada com esses filtros.": [
+      "No Indigenous Lands in this layer match these filters.",
+      "Ninguna tierra de esta capa coincide con los filtros."
+    ],
+    "TIs regularizadas": [
+      "Regularized lands",
+      "Tierras regularizadas"
+    ],
+    "TIs com focos internos em 2025": [
+      "Lands with fire detections inside in 2025",
+      "Tierras con focos internos en 2025"
+    ],
+    "Percentual de TIs com focos internos": [
+      "Share of lands with fire detections inside",
+      "Porcentaje de tierras con focos internos"
+    ],
+    "Seleção": [
+      "Selection",
+      "Selección"
+    ],
+    "Funai · INPE 2025. Uma TI pode constar em várias UFs e conta uma vez no Brasil. Os indicadores usam a TI inteira, mesmo na escala municipal. A comparação nacional mantém os filtros de fase e modalidade.": [
+      "Funai · INPE 2025. A land may appear in several states and counts once nationally. Indicators use entire lands even at municipal scale. The national comparison uses the same stage and land type filters.",
+      "Funai · INPE 2025. Una tierra puede figurar en varios estados y cuenta una sola vez en Brasil. Los indicadores abarcan toda la tierra incluso a escala municipal. La comparación nacional mantiene los filtros de fase y modalidad."
+    ],
+    "Buscar na lista": [
+      "Search the list",
+      "Buscar en la lista"
+    ],
+    "Ordenar por": [
+      "Sort by",
+      "Ordenar por"
+    ],
+    "Nome": [
+      "Name",
+      "Nombre"
+    ],
+    "Mais focos": [
+      "Most detections",
+      "Más focos"
+    ],
+    "Maior densidade": [
+      "Highest density",
+      "Mayor densidad"
+    ],
+    "Maior área": [
+      "Largest area",
+      "Mayor superficie"
+    ],
+    "TI · abrir ficha": [
+      "Land · open profile",
+      "Tierra · abrir ficha"
+    ],
+    "UF": [
+      "State",
+      "Estado"
+    ],
+    "Área (ha)": [
+      "Area (ha)",
+      "Área (ha)"
+    ],
+    "Fase": [
+      "Stage",
+      "Fase"
+    ],
+    "Focos": [
+      "Detections",
+      "Focos"
+    ],
+    "Focos / 1.000 km²": [
+      "Detections / 1,000 km²",
+      "Focos / 1.000 km²"
+    ],
+    "Nenhuma correspondência.": [
+      "No matches.",
+      "Sin coincidencias."
+    ],
+    "A busca filtra apenas a lista. Densidade = focos internos × 100.000 ÷ área em hectares. Poucos focos podem gerar taxas altas em TIs pequenas. Focos não medem área queimada.": [
+      "Search filters only the list. Density = internal detections × 100,000 ÷ area in hectares. A few detections can yield high rates on small lands. Detections do not measure burned area.",
+      "La búsqueda solo filtra la lista. Densidad = focos internos × 100.000 ÷ área en hectáreas. Pocos focos pueden dar tasas altas en tierras pequeñas. Los focos no miden superficie quemada."
+    ],
+    "← Voltar à lista": [
+      "← Back to list",
+      "← Volver a la lista"
     ]
   },
   "fragments": [

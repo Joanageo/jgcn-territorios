@@ -1,6 +1,7 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JGCN Territórios · Atlas do Brasil</title>
 <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="ficha.css">
+<link rel="stylesheet" href="estados.css">
 <style>
 header,header nav{flex-wrap:wrap}
 .jg-langs{display:inline-flex;flex:none;gap:2px;padding:3px;background:#fffaf1;border:1px solid #ab9982;border-radius:25px;align-self:center}
@@ -17,7 +18,7 @@ header,header nav{flex-wrap:wrap}
 <header><div class="brand"><svg viewBox="0 0 50 44" width="43" fill="none" stroke="#f7b376" stroke-width="2.5"><path d="M2 20 25 5 48 20 25 35Z M2 27 25 42 48 27 M12 20 25 12 38 20 25 28Z"/></svg> JGCN <i>Territórios</i></div><a href="#fontes">Fontes e método ↓</a><div class="jg-langs" role="group" aria-label="Idioma"><button type="button" lang="pt" data-lang="pt" aria-label="Português">PT</button><button type="button" lang="en" data-lang="en" aria-label="English">EN</button><button type="button" lang="es" data-lang="es" aria-label="Español">ES</button></div></header>
 <main><div class="intro"><div><small>ATLAS DO BRASIL &nbsp; / &nbsp; CARTOGRAFIA SOCIAL</small><h1>Povos e territórios</h1></div><button id="reset">↺ Visão inicial</button></div>
 <nav aria-label="Tema"><button data-t="i">Povos indígenas</button><button data-t="q">Comunidades quilombolas</button><button data-t="t">Terras indígenas</button><button data-t="b">Buscar etnia ou língua</button><button data-t="f">Ficha territorial</button></nav>
-<section id="ficha" hidden>
+<section id="ficha" hidden><button id="voltarUF" hidden>← Voltar à lista</button>
 <div class="buscaTI"><label>Nome da terra indígena<input id="nomeTI" type="search" placeholder="Ex.: Manoki ou Xukuru" autocomplete="off"></label>
 <label ><span id="totalTI">Resultados</span><select id="listaTI"></select></label>
 <label>Entorno externo<select id="km"><option>5 km</option><option selected>10 km</option><option>20 km</option></select></label><button id="imprimir">Imprimir / PDF</button></div>
@@ -43,6 +44,24 @@ header,header nav{flex-wrap:wrap}
 <label id="esc">Escala<select id="nivel"><option value="br">Unidades da Federação</option><option value="mun">Municípios da UF</option></select></label>
 <label id="mod">Modalidade<select id="modalidade"></select></label><label id="fas">Fase registrada<select id="fase"></select></label><label id="loc">Município<select id="municipio"></select></label>
 </section><div id="avisoBusca" hidden role="status"></div>
+<details id="porUF" hidden>
+<summary><span>Terras indígenas por estado</span> · <span id="regiaoUF"></span> <b id="quantUF"></b> <span>Lista e indicadores</span></summary>
+<p id="vazioUF">Nenhuma TI na camada com esses filtros.</p>
+<div id="compararUF">
+<div class="balanco">
+<div><span>TIs regularizadas</span><strong id="regularUF"></strong></div>
+<div><span>TIs com focos internos em 2025</span><strong id="fogoUF"></strong></div>
+<div><span>Percentual de TIs com focos internos</span>
+<div class="taxa"><span>Seleção</span><b id="localUF"></b></div>
+<div class="taxa" id="linhaBR"><span>Brasil</span><b id="brUF"></b></div></div>
+</div>
+<p>Funai · INPE 2025. Uma TI pode constar em várias UFs e conta uma vez no Brasil. Os indicadores usam a TI inteira, mesmo na escala municipal. A comparação nacional mantém os filtros de fase e modalidade.</p>
+<div class="comandos"><label>Buscar na lista<input type="search" id="buscarUF"></label>
+<label>Ordenar por<select id="ordemUF"><option value="nome">Nome</option><option value="n">Mais focos</option><option value="densidade">Maior densidade</option><option value="ha">Maior área</option></select></label></div>
+<div id="rolagemUF" tabindex="0"><table><thead><tr><th>TI · abrir ficha</th><th>UF</th><th>Fase</th><th>Área (ha)</th><th>Focos</th><th>Focos / 1.000 km²</th></tr></thead><tbody id="linhasUF"></tbody></table></div>
+<p id="semUF">Nenhuma correspondência.</p>
+<p>A busca filtra apenas a lista. Densidade = focos internos × 100.000 ÷ área em hectares. Poucos focos podem gerar taxas altas em TIs pequenas. Focos não medem área queimada.</p>
+</div></details>
 <div class="grid"><section class="carto">
 <section id="sobrepor" aria-label="Camadas de referência"><div class="linha"><strong>Camadas de referência</strong><button id="limpar">Ocultar todas</button></div>
 <div id="opcoes"><label><input type="checkbox" id="ti"><i></i>Terras indígenas</label><label><input type="checkbox" id="uc"><i></i>Unidades de conservação</label><label><input type="checkbox" id="tq"><i></i>Territórios quilombolas</label></div>
@@ -57,4 +76,4 @@ header,header nav{flex-wrap:wrap}
 <p><a href="https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/geoprocessamento-e-mapas">Funai</a> (16/12/2026), MMA/CNUC (31/07/2026, polígonos ativos) e IBGE, Quadro Geográfico 620 (2022, versão 02). Cada terra conta uma vez no Brasil e uma vez em cada UF vinculada. Os filtros de fase e modalidade atuam na aba Terras indígenas. Contornos generalizados sem valor cadastral.</p>
 <p><a href="https://terrabrasilis.dpi.inpe.br/">INPE · TerraBrasilis</a> e <a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/">Programa Queimadas</a>. A ficha compara o interior e o entorno externo em 2025. A série PRODES usa apenas o interior. <a href="https://github.com/Joanageo/jgcn-territorios/blob/main/FICHA.md">Método e limites</a>.</p></details>
 <footer>Joana Nascimento · JGCN Territórios · Atlas do Brasil</footer></main>
-<script src="vendor/leaflet.js"></script><script src="dados.js"></script><script src="catalogo.js"></script><script src="busca.js"></script><script src="mapa.js"></script><script src="limites.js"></script><script src="camadas.js"></script><script src="territorios.js"></script><script src="entornos.js"></script><script src="ficha.js"></script></html>
+<script src="vendor/leaflet.js"></script><script src="dados.js"></script><script src="catalogo.js"></script><script src="busca.js"></script><script src="mapa.js"></script><script src="limites.js"></script><script src="camadas.js"></script><script src="territorios.js"></script><script src="entornos.js"></script><script src="ficha.js"></script><script src="estados.js"></script></html>

@@ -1,0 +1,21 @@
+#porUF{background:#fffdf8;border:1px solid #c9d4cc;border-radius:14px;margin:0 0 16px;padding:0 18px}
+#porUF summary{cursor:pointer;padding:14px 0;font-weight:600}
+#quantUF{background:#173f43;color:white;border-radius:18px;padding:3px 10px;margin:0 9px}
+#porUF summary span:last-child{font-weight:400;color:#7b2740}
+#porUF p{font-size:13px}
+.balanco,.comandos{display:flex;gap:16px;flex-wrap:wrap}
+.balanco>div{flex:1 1 195px;padding:16px;background:#eef2e9;border-radius:9px}
+.balanco>div:last-child{flex-grow:2}
+.balanco strong{display:block;font:32px Georgia;margin-top:9px;color:#79263a}
+.taxa{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;background:linear-gradient(90deg,#902e43 var(--taxa),#d6dfdd 0) bottom/100% 4px no-repeat}
+#linhaBR{background-image:linear-gradient(90deg,#257576 var(--taxa),#d6dfdd 0)}
+.comandos label{flex:1 1 185px}
+#buscarUF{display:block;width:100%;padding:11px;border-radius:6px;border:1px solid #bac7bf;font:inherit}
+#rolagemUF{max-height:305px;overflow:auto;margin-top:15px}
+#porUF table{width:100%;font-size:14px;border-spacing:0;font-variant-numeric:tabular-nums}
+#porUF th,#porUF td{padding:8px;text-align:left;border-bottom:1px solid #dce3dd;white-space:nowrap}
+#porUF th{position:sticky;top:0;background:#193f43;color:white}
+#porUF tr>:nth-child(n+4){text-align:right}
+#porUF button{background:none;color:#146064;font-weight:600;text-decoration:underline;border:0;padding:4px 0}
+#porUF tr:hover{background:#f5eee1}
+#voltarUF{margin-bottom:12px}
